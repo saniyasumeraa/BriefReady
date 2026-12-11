@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #FAF7F0;
+  --bg-beige: #F2EDE2;
+  --surface-paper: #FFFFFF;
+  --surface-warm: #FDFBF6;
+  --ink-black: #111111;
+  --ink-charcoal: #2B2925;
+  --ink-muted: #5C574E;
+  --ink-subtle: #7C766B;
+  --accent-mustard: #E5A91A;
+  --accent-mustard-hover: #CE950D;
+  --accent-mustard-tint: #FBF0CF;
+  --accent-olive: #4B5D3E;
+  --accent-olive-bg: #EDF2E8;
+  --border-ink: #111111;
+  --border-warm: #DCD4C4;
+  --status-confirmed: #2D6A4F;
+  --status-confirmed-bg: #E8F3EC;
+  --status-unclear: #B57308;
+  --status-unclear-bg: #FBF0CF;
+  --status-missing: #5C574E;
+  --status-missing-bg: #EFECE4;
+  --status-unsupported: #B83A2D;
+  --status-unsupported-bg: #FCECE9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-cream);
+    color: var(--ink-black);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    color: var(--ink-black);
+    overflow-x: hidden;
+  }
+}
+
+.editorial-card {
+  background-color: var(--surface-paper);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0px var(--border-ink);
+}
+
+.editorial-card-soft {
+  background-color: var(--surface-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
+}
+
+.editorial-panel-beige {
+  background-color: var(--bg-beige);
+  border: 1px solid var(--border-warm);
+  border-radius: 6px;
+}
+
+.editorial-btn-primary {
+  background-color: var(--accent-mustard);
+  color: var(--ink-black);
+  border: 1.5px solid var(--ink-black);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0px var(--ink-black);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.editorial-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-mustard-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink-black);
+}
+
+.editorial-btn-primary:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1.5px 1.5px 0px var(--ink-black);
+}
+
+.editorial-btn-secondary {
+  background-color: var(--surface-paper);
+  color: var(--ink-black);
+  border: 1.5px solid var(--ink-black);
+  border-radius: 4px;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.editorial-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-beige);
+}
+
+.editorial-nav {
+  background-color: rgba(250, 247, 240, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--ink-black);
+}
+
+/* Subtle architectural grid texture for editorial sections */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: #C9C0AE;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9E9480;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .editorial-card,
+  .editorial-card-soft {
+    box-shadow: none !important;
+    border: 1px solid #CCCCCC !important;
+  }
+}
