@@ -2,8 +2,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   AssessSupportInputSchema,
   type AiSemanticSupportResponse,
-} from '../src/schemas/analysisSchema';
-import { ApiServiceError, assessSemanticSupport } from './_lib/geminiClient';
+} from '../src/schemas/analysisSchema.js';
+import { ApiServiceError, assessSemanticSupport } from './_lib/geminiClient.js';
 
 export async function runAssessSupportStage2(
   rawBody: unknown

@@ -4,13 +4,13 @@ import {
   AiSemanticSupportResponseSchema,
   type AiExtractionResponse,
   type AiSemanticSupportResponse,
-} from '../../src/schemas/analysisSchema';
+} from '../../src/schemas/analysisSchema.js';
 import {
   EXTRACTION_SYSTEM_INSTRUCTION,
   SEMANTIC_SUPPORT_SYSTEM_INSTRUCTION,
   buildExtractionUserPrompt,
   buildSemanticSupportUserPrompt,
-} from './prompts';
+} from './prompts.js';
 
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODELS = ['gemini-3.5-flash', 'gemini-3.1-flash-lite'] as const;

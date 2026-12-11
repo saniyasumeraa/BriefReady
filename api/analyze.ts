@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { AnalyzeRequestInputSchema } from '../src/schemas/analysisSchema';
-import { validateQuotePresence } from '../src/utils/quoteValidator';
-import { ApiServiceError, extractStructuredAnalysis } from './_lib/geminiClient';
+import { AnalyzeRequestInputSchema } from '../src/schemas/analysisSchema.js';
+import { validateQuotePresence } from '../src/utils/quoteValidator.js';
+import { ApiServiceError, extractStructuredAnalysis } from './_lib/geminiClient.js';
 
 export interface AnalyzeStage1Result {
   originalRequest: string;
